@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f172a; /* Slate 950 */
+  --foreground: #e2e8f0; /* Slate 200 */
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+  min-height: 100vh;
+}
+
+/* Scrollbar (Dark) */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background-color: #334155; border-radius: 20px; border: 2px solid #0f172a; }
+
+/* --- TIPTAP EDİTÖR (DARK MODE - Ekranda Görünen) --- */
+.ProseMirror {
+  outline: none;
+  min-height: 100%;
+  padding: 2rem;
+  font-family: Arial, sans-serif; /* Kural: Arial [cite: 5] */
+  font-size: 17px; /* Kural: 13 punto ~ 17px [cite: 6] */
+  line-height: 1.6;
+  
+  /* EKRAN MODU: Koyu */
+  background-color: transparent; 
+  color: #e2e8f0; /* Açık gri yazı */
+  
+  margin: 0 auto;
+}
+
+/* Dark Mode Başlıklar */
+.ProseMirror h1 { font-size: 25px; font-weight: bold; color: #f8fafc; margin-top: 1.5rem; }
+.ProseMirror h2 { font-size: 21px; font-weight: bold; color: #e2e8f0; margin-top: 1.25rem; border-bottom: 1px solid #334155; }
+.ProseMirror p { margin-bottom: 0.8rem; }
+
+/* Dark Mode Renkler (Okunabilirlik için açık tonlar) */
+.ProseMirror blockquote {
+  color: #818cf8; /* Açık İndigo (Ekranda okunur olsun) */
+  border-left: 4px solid #6366f1;
+  padding-left: 1rem;
+  font-style: italic;
+}
+.ProseMirror mark {
+  background: transparent;
+  color: #f87171; /* Açık Kırmızı */
+  font-weight: bold;
+}
+.ProseMirror em { color: #4ade80; font-style: normal; } /* Açık Yeşil */
+
+
+/* --- PDF ÇIKTI MODU (Not Grubu Kuralları) [cite: 41, 42] --- */
+/* Bu sınıf eklendiğinde editör kurallara uygun hale gelir */
+.print-mode {
+  background-color: white !important;
+  color: black !important;
+  padding: 3rem 4rem !important; /* Geniş kenar boşlukları */
+}
+
+.print-mode h1, .print-mode h2, .print-mode p, .print-mode li {
+  color: black !important;
+}
+
+/* KURAL: Hoca sözleri Mavi  */
+.print-mode blockquote {
+  color: #0000FF !important; /* Saf Mavi */
+  border-left-color: #0000FF !important;
+}
+.print-mode blockquote::before { content: "# "; font-weight: bold; }
+
+/* KURAL: Sınav Tüyoları Kırmızı [cite: 42] */
+.print-mode mark {
+  color: #FF0000 !important; /* Saf Kırmızı */
+}
+.print-mode mark::before { content: "# "; }
+
+/* KURAL: Ek Kaynak Yeşil [cite: 19] */
+.print-mode em {
+  color: #008000 !important; /* Saf Yeşil */
+}
+
+/* Resimler */
+.ProseMirror img {
+  border-radius: 8px;
+  max-width: 100%;
+  margin: 1rem auto;
+  display: block;
+}
